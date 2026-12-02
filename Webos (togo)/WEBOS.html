@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEBOS · Modular Build 38</title>
+
+<link rel="stylesheet" href="./assets/css/01-design-tokens-and-reset.css">
+<link rel="stylesheet" href="./assets/css/02-desktop-shell.css">
+<link rel="stylesheet" href="./assets/css/03-boot-login.css">
+<link rel="stylesheet" href="./assets/css/04-global-window-system.css">
+<link rel="stylesheet" href="./assets/css/05-shared-window-controls.css">
+<link rel="stylesheet" href="./assets/css/06-file-manager.css">
+<link rel="stylesheet" href="./assets/css/07-contact-manager.css">
+<link rel="stylesheet" href="./assets/css/08-contact-search.css">
+<link rel="stylesheet" href="./assets/css/09-contact-profiles.css">
+<link rel="stylesheet" href="./assets/css/10-event-studio.css">
+<link rel="stylesheet" href="./assets/css/11-event-overlays.css">
+<link rel="stylesheet" href="./assets/css/12-export-management.css">
+<link rel="stylesheet" href="./assets/css/13-mti-converter.css">
+<link rel="stylesheet" href="./assets/css/14-server-shutdown.css">
+<link rel="stylesheet" href="./assets/css/15-responsive.css">
+<link rel="stylesheet" href="./assets/css/16-shared-utility-windows.css">
+<link rel="stylesheet" href="./assets/css/17-dock-foundation.css">
+<link rel="stylesheet" href="./assets/css/18-dock-polish.css">
+<link rel="stylesheet" href="./assets/css/19-final-layout.css">
+<link rel="stylesheet" href="./assets/css/20-layout-stability.css">
+<link rel="stylesheet" href="./assets/css/21-startup-warning.css">
+<link rel="stylesheet" href="./assets/css/22-beta-danger-theme.css">
+</head>
+<body class="booting">
+<div id="webos-runtime-root" aria-live="off"></div>
+<div id="beta-warning-overlay" hidden aria-hidden="true">
+  <section class="beta-warning" role="dialog" aria-modal="true" aria-labelledby="beta-warning-title" aria-describedby="beta-warning-description" tabindex="-1">
+    <header class="beta-warning-header">
+      <span class="beta-warning-header-icon" aria-hidden="true">⚠</span>
+      <div>
+        <div class="beta-warning-eyebrow">FONTOS RENDSZERÜZENET</div>
+        <div class="beta-warning-brand">WEBOS BÉTA KIADÁS</div>
+      </div>
+      <span class="beta-warning-header-icon" aria-hidden="true">⚠</span>
+    </header>
+    <div class="beta-warning-stripe" aria-hidden="true">▲ &nbsp; FIGYELEM &nbsp; ▲ &nbsp; FONTOS TÁJÉKOZTATÁS &nbsp; ▲ &nbsp; FIGYELEM &nbsp; ▲</div>
+    <div class="beta-warning-content">
+      <div class="beta-warning-alert" aria-hidden="true">⚠</div>
+      <p class="beta-warning-label">Kérjük, olvasd el figyelmesen</p>
+      <h1 id="beta-warning-title">A WebOS jelenleg <strong>béta verzió</strong></h1>
+      <p id="beta-warning-description" class="beta-warning-intro">Jelenleg a WebOS átmeneti, béta kiadását használod. Ez egy <strong>fejlesztői mellékág</strong>, amely nem egyenértékű a teljes értékű, folyamatosan frissülő főverzióval.</p>
+
+      <section class="beta-warning-section">
+        <h2><span aria-hidden="true">▲</span> Miért váltottunk felhőalapú működésre?</h2>
+        <p>A WebOS első 27 kiadása helyileg telepíthető (lokális) alkalmazásként működött, azonban ezek a verziók még kiforratlanok és hibákkal terheltek voltak. A 28. generációval szintet léptünk: a rendszert teljes egészében a <strong>Black Zone szerverre</strong> költöztettük, így telepítés nélkül, közvetlenül a böngésződből érheted el.</p>
+        <p class="beta-warning-link-row">A szerver címe: <a href="https://is.gd/blackzone_server" target="_blank" rel="noopener noreferrer">is.gd/blackzone_server</a></p>
+        <h3>A szerveres (webes) architektúra előnyei:</h3>
+        <ul>
+          <li><strong>Zökkenőmentes frissítések:</strong> a fejlesztéseket napról napra, a háttérben végezzük el, anélkül, hogy bármit le kellene töltened vagy telepítened.</li>
+          <li><strong>Rugalmasabb fejlesztés:</strong> a szerveroldali környezet lehetővé teszi az új funkciók és alkalmazások gyorsabb és stabilabb integrálását.</li>
+        </ul>
+      </section>
+
+      <section class="beta-warning-section beta-warning-fallback">
+        <h2><span aria-hidden="true">▲</span> A lokális verzió kivezetése és szerepe</h2>
+        <p>Ez a letölthető kiadás az <strong>utolsó lokális generáció</strong>, amely hosszú távú használatra már nem alkalmas. Kizárólag <strong>biztonsági tartalékként (fallback)</strong> szolgál, ha a központi szerver átmenetileg elérhetetlenné válna.</p>
+      </section>
+
+      <section class="beta-warning-deadline" aria-label="A támogatás megszűnésének időpontja">
+        <div class="beta-warning-deadline-icon" aria-hidden="true">⚠</div>
+        <div>
+          <h2>⚠ TÁMOGATÁS MEGSZŰNÉSE (END-OF-LIFE) ⚠</h2>
+          <p>Ennek a lokális béta verziónak a támogatása <strong>2026. december 12-én 23:59-kor véglegesen megszűnik.</strong></p>
+          <p>Ezután a WebOS <strong>kizárólag a szerveren keresztül</strong> lesz elérhető.</p>
+        </div>
+      </section>
+    </div>
+    <footer class="beta-warning-footer">
+      <p id="beta-warning-countdown-message" role="status" aria-live="polite">A bezárás <strong><span id="beta-warning-countdown">20</span> másodperc múlva</strong> válik elérhetővé.</p>
+      <button id="beta-warning-close" type="button" hidden>Elolvastam — bezárás</button>
+    </footer>
+    <div class="beta-warning-stripe beta-warning-stripe-bottom" aria-hidden="true">▲ &nbsp; A TÁJÉKOZTATÁS FONTOS &nbsp; ▲ &nbsp; A TÁMOGATÁS 2026. DECEMBER 12-ÉN MEGSZŰNIK &nbsp; ▲</div>
+  </section>
+</div>
+<div id="beta-version-strip" aria-label="Béta verzió">BÉTA VERZIÓ</div>
+<script src="./assets/js/bootstrap.js"></script>
+</body>
+</html>

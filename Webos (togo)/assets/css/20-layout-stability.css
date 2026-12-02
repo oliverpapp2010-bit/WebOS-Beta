@@ -1,0 +1,468 @@
+/* WEBOS Build 38 — layout stability hotfix.
+   Prevents grid-child overflow, toolbar clipping and overlapping event labels. */
+
+/* Shared box sizing and safe flex/grid shrink behavior. */
+#event-studio-window *,
+#export-management-window *,
+#mti-converter-window *,
+.event-entry-backdrop *,
+.event-detail-backdrop *,
+.event-calendar-backdrop * {
+  box-sizing: border-box;
+}
+
+/* EVENT STUDIO: the date/time badge gets its own real grid column.
+   Earlier rules gave the badge a 155px minimum while its grid column was
+   only 105–122px wide, which made it spill into the event title. */
+.event-list:not(.selecting) .event-row {
+  display: grid !important;
+  grid-template-columns: minmax(175px, 205px) minmax(0, 1fr) minmax(76px, auto) !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.event-list.selecting .event-row {
+  display: grid !important;
+  grid-template-columns: 24px minmax(175px, 205px) minmax(0, 1fr) minmax(76px, auto) !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.event-row .event-time-pill {
+  display: flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 38px !important;
+  height: auto !important;
+  padding: 7px 9px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  line-height: 1.4 !important;
+  text-align: center !important;
+}
+.event-row .event-row-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+.event-row .event-row-nature {
+  display: -webkit-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-height: 1.4 !important;
+}
+.event-row .event-row-place {
+  display: block !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.35 !important;
+}
+.event-row .event-row-open {
+  justify-self: end !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+}
+.event-list-heading {
+  min-width: 0 !important;
+  flex-wrap: wrap !important;
+  row-gap: 5px !important;
+}
+.event-list-heading strong {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.35 !important;
+}
+.event-list-heading span:last-child {
+  flex: 0 0 auto !important;
+  margin-left: auto !important;
+  white-space: nowrap !important;
+}
+
+/* EVENT STUDIO: let action buttons wrap into additional toolbar rows rather
+   than squeeze one another or disappear beyond the viewport. */
+#event-studio-window .event-toolbar {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 58px !important;
+  padding: 10px clamp(10px, 1.4vw, 20px) !important;
+  overflow: visible !important;
+}
+#event-studio-window .event-toolbar .event-action {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  line-height: 1.25 !important;
+}
+#event-studio-window .event-toolbar-note {
+  flex: 1 1 auto !important;
+  min-width: 80px !important;
+  margin-left: auto !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+#event-studio-window .event-workspace {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+#event-studio-window .event-main,
+#event-studio-window .event-sidebar,
+#event-studio-window .event-list {
+  min-width: 0 !important;
+}
+
+/* Event editor: keep the date, separator, time input and folder label in
+   separate layout tracks; allow the strip to reflow on compact screens. */
+.event-entry-date-strip {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  min-width: 0 !important;
+  height: auto !important;
+}
+.event-entry-date-main {
+  flex: 1 1 480px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.event-entry-datetime-row {
+  display: grid !important;
+  grid-template-columns: max-content 16px minmax(0, 420px) !important;
+  align-items: center !important;
+  justify-content: start !important;
+  gap: 8px 12px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+.event-entry-date-value {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+.event-entry-time-input {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 420px !important;
+}
+.event-entry-folder-meta {
+  flex: 0 1 230px !important;
+  min-width: 0 !important;
+  max-width: 28% !important;
+  overflow-wrap: anywhere !important;
+}
+.event-entry-folder-meta b {
+  display: block !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+}
+.event-entry-titlebar,
+.event-entry-heading {
+  min-width: 0 !important;
+}
+.event-entry-heading {
+  flex: 1 1 auto !important;
+}
+.event-entry-heading > div {
+  min-width: 0 !important;
+}
+.event-entry-heading strong,
+.event-entry-heading small {
+  overflow-wrap: anywhere !important;
+}
+.event-entry-submit-top,
+.event-entry-close {
+  flex: 0 0 auto !important;
+}
+
+/* EXPORT MANAGEMENT: the folder picker occupies a full row; the orientation
+   selector and both export buttons share a fluid grid below it. */
+#export-management-window .export-body {
+  min-width: 0 !important;
+  overflow: auto !important;
+  padding: clamp(12px, 2vw, 25px) !important;
+}
+#export-management-window .export-hero,
+#export-management-window .export-panel {
+  width: 100% !important;
+  max-width: 1100px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#export-management-window .export-panel {
+  padding: clamp(12px, 2vw, 22px) !important;
+}
+#export-management-window .export-select-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 15px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#export-management-window .export-select-label {
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#export-management-window #export-folder-select {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+#export-management-window .export-actions {
+  display: grid !important;
+  grid-template-columns: minmax(150px, .9fr) repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+#export-management-window .export-orientation-control {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+#export-management-window .export-orientation-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#export-management-window .export-orientation-buttons button,
+#export-management-window .export-actions > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+}
+#export-management-window .export-actions > button {
+  min-height: 43px !important;
+  height: auto !important;
+  padding: 8px 10px !important;
+  line-height: 1.25 !important;
+}
+#export-management-window .export-orientation-state {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* MTI toolbar: wrap instead of clipping the orientation and PDF/Word tools. */
+#mti-converter-window .mti-toolbar {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-wrap: wrap !important;
+  align-content: center !important;
+  align-items: center !important;
+  height: auto !important;
+  min-height: 56px !important;
+  gap: 8px !important;
+  overflow: visible !important;
+  padding: 8px 12px !important;
+}
+#mti-converter-window .mti-toolbar > *,
+#mti-converter-window .mti-selection-tools {
+  min-width: 0 !important;
+}
+#mti-converter-window .mti-toolbar-spacer {
+  flex: 1 1 8px !important;
+}
+#mti-converter-window .mti-toolbar-note {
+  flex: 0 1 auto !important;
+  white-space: normal !important;
+}
+#mti-converter-window .mti-export-actions {
+  display: grid !important;
+  grid-template-columns: minmax(145px, 165px) repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  flex: 0 1 445px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  gap: 8px !important;
+  margin-left: auto !important;
+}
+#mti-converter-window .mti-orientation-control {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#mti-converter-window .mti-orientation-control .export-orientation-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+}
+#mti-converter-window .mti-export-actions .mti-button {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 40px !important;
+  height: auto !important;
+  padding: 7px 8px !important;
+  white-space: nowrap !important;
+  line-height: 1.25 !important;
+}
+#mti-converter-window .mti-orientation-control .export-orientation-buttons button {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#mti-converter-window .export-orientation-state {
+  white-space: normal !important;
+}
+
+/* Intermediate screens: keep Event Studio's buttons on visible rows and
+   reserve enough width for the date badge and the event title. */
+@media (max-width: 1100px) {
+  #event-studio-window .event-toolbar-note {
+    flex: 1 1 100% !important;
+    margin-left: 0 !important;
+    text-align: right !important;
+  }
+  .event-list:not(.selecting) .event-row {
+    grid-template-columns: minmax(150px, 175px) minmax(0, 1fr) minmax(70px, auto) !important;
+  }
+  .event-list.selecting .event-row {
+    grid-template-columns: 24px minmax(150px, 175px) minmax(0, 1fr) minmax(70px, auto) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  #event-studio-window .event-toolbar .event-action {
+    flex: 1 1 calc(50% - 8px) !important;
+    min-height: 36px !important;
+    white-space: normal !important;
+  }
+  .event-list:not(.selecting) .event-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+    align-items: start !important;
+  }
+  .event-list.selecting .event-row {
+    grid-template-columns: 22px minmax(0, 1fr) !important;
+    gap: 7px !important;
+    align-items: start !important;
+  }
+  .event-row .event-time-pill {
+    justify-self: start !important;
+    width: auto !important;
+    max-width: min(100%, 280px) !important;
+    min-height: 32px !important;
+    text-align: left !important;
+  }
+  .event-row .event-row-copy {
+    width: 100% !important;
+  }
+  .event-row .event-row-open {
+    display: none !important;
+  }
+  #export-management-window .export-hero {
+    padding: 18px !important;
+  }
+  #mti-converter-window .mti-toolbar-note,
+  #mti-converter-window .mti-toolbar-spacer {
+    display: none !important;
+  }
+  #mti-converter-window .mti-export-actions {
+    flex: 1 1 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .event-list:not(.selecting) .event-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+    align-items: start !important;
+  }
+  .event-list.selecting .event-row {
+    grid-template-columns: 22px minmax(0, 1fr) !important;
+    gap: 7px !important;
+    align-items: start !important;
+  }
+  .event-row .event-time-pill {
+    justify-self: start !important;
+    width: auto !important;
+    max-width: min(100%, 280px) !important;
+    min-height: 30px !important;
+    text-align: left !important;
+  }
+  .event-row .event-row-copy {
+    width: 100% !important;
+  }
+  #event-studio-window .event-toolbar .event-action {
+    flex: 1 1 100% !important;
+  }
+  .event-entry-date-strip {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 8px !important;
+  }
+  .event-entry-date-icon {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+  }
+  .event-entry-date-main {
+    grid-column: 2 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .event-entry-datetime-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+  .event-datetime-separator {
+    display: none !important;
+  }
+  .event-entry-time-input {
+    max-width: 100% !important;
+  }
+  .event-entry-folder-meta {
+    grid-column: 2 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  #export-management-window .export-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #export-management-window .export-orientation-control {
+    grid-column: 1 / -1 !important;
+  }
+  #mti-converter-window .mti-export-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #mti-converter-window .mti-orientation-control {
+    grid-column: 1 / -1 !important;
+  }
+}

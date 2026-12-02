@@ -1,0 +1,55 @@
+﻿WEBOS BUILD 36 – JAVÍTÁSI JEGYZÉK
+=================================
+
+FŐ MEGÁLLAPÍTÁS
+---------------
+A kapott ZIP-ben a moduljegyzék által felsorolt HTML-, CSS-, JavaScript- és JSON-fájlok fizikailag megvoltak. Ezért a vizsgálat nem talált olyan alapvető modulállományt, amely egyszerűen kimaradt volna a ZIP-ből.
+
+A hordozhatóságot több tényleges probléma rontotta:
+
+1. A csomagolt mti.lnk parancsikon egy konkrét Windows-felhasználó Chrome Profile 3 profiljára és helyi Chrome-útvonalára mutatott. Másik gépen ez a hivatkozás nem volt megbízható.
+2. A helyi WEBOS-szolgáltatás indítója csak azt ellenőrizte, hogy a 18767-es porton válaszol-e valamilyen korábbi szolgáltatás. Nem igazolta, hogy az aktuális Build 36 csomag saját szervere fut-e. Így egy régi, másik mappából futó WEBOS-szerver rossz fájlokat is kiszolgálhatott.
+3. A Content tárhely elsődlegesen a C:\WebosContentFolder helyre írt, de nem volt felhasználói AppData tartalékútvonal írási jogosultsági probléma esetére.
+4. A Build 36 csomagban több belső verziójelölés Build 35-öt, illetve régebbi kiadást mutatott. Az Event Studio néhány állapot- és fájllistázási hivatkozása is a korábbi Event\Event Json mappaszerkezetet használta.
+5. A böngészőindítók a taskkill paranccsal minden Chrome/Edge/Firefox folyamatot bezártak, nem csak a WEBOS saját ablakát.
+
+JAVÍTÁSOK
+---------
+- A Build-verzió egységesen 36 lett a moduljegyzékben, a bootstrapben, a HTML-címben és a szerver státusz-válaszában.
+- Az MTI.HU weboldalindító a jelenlegi kiadásból eltávolítva; az MTI JSON-importáló és exportáló funkció ettől függetlenül megmaradt.
+- A szerver státusz-végpontja visszaadja a Build 36 verziót és a tényleges csomagmappa útvonalát. Az indító ezt ellenőrzi, és nem fogad el másik vagy régi szervert.
+- A C:\WebosContentFolder\Content írási hibája esetén a szerver a felhasználó AppData\Local\WEBOS\Content mappájára vált.
+- Hozzáadtam a WEBOS_PREFLIGHT.ps1 ellenőrzőt, amely indítás előtt felsorolja a hiányzó kötelező fájlokat.
+- Hozzáadtam a START_WEBOS.bat automatikus indítót. Elsőként Edge-et, majd Chrome-ot, végül Firefoxot választ.
+- A böngészőindítók külön WEBOS-profilt használnak, és nem zárják be a felhasználó meglévő böngészőablakait.
+- Az Event Studio útvonalai és a Content szerkezetleírója a Build 36-os Content\Contact\Event Studio elrendezéshez igazodnak.
+- A README frissült.
+
+ELLENŐRZÉS
+----------
+- A moduljegyzék és a futtatómag által hivatkozott fájlok létezését ellenőriztem.
+- A csomag összes megmaradó JSON-fájlja sikeresen parse-olható.
+- Mind a 17 megmaradó JavaScript-fájl szintaktikai ellenőrzése sikeres.
+- A 14 runtime-rész közös, összeállított scriptként is sikeresen átment a JavaScript szintaktikai ellenőrzésen.
+- A CSS-fájlok helyi URL-hivatkozásai ellenőrizve: nincs hiányzó célfájl.
+
+KORLÁT
+------
+A Windows PowerShell 5.1-es helyi szervert nem lehetett tényleges Windows 11 rendszeren elindítani ebben a vizsgálati környezetben. A Windows-specifikus BAT/PowerShell indítást ezért tényleges másik PC-n is ellenőrizni kell. A csomag most már indítás előtti fájlellenőrzést és pontosabb szerverazonosítást végez, így az esetleges fennmaradó hiba konkrétabban diagnosztizálható.
+
+KÉRT FELÜLETI ÉS EXPORTMÓDOSÍTÁSOK
+---------------------------------
+- A File Manager, az MTI.HU weboldalindító, a Beállítások és a Zene indítói eltávolítva a felületről. A File Manager ablakának megnyitási útvonala és keresőből való elérése megszüntetve; a Content-tárhelyhez szükséges belső fájlrendszer-függőségek megmaradtak.
+- A globális keresőben csak Kontakt, Esemény és MTI-adat találatok maradtak; fájl- és mappatalálat nem nyithatja meg a File Managert.
+- A PDF- és Word-export A4-es elrendezését a program saját Canvas-rajzolója készíti; a csatolt mintaképek nem kerülnek háttérként felhasználásra. Az MTI-export a dátum alatt „Forrás: mti.hu” sort jelenít meg; az Esemény-export nem.
+- A Word-kimenet ugyanazt az elkészült oldalképet illeszti be, mint a PDF, így a két formátum vizuális elrendezése megegyezik. A Word-oldal képalapú, ezért a ráírt adatok nem külön szerkeszthető Word-mezők.
+- A két korábbi vizuális exportminta megmaradt referenciafájlként, de az exportmotor már nem tölti be őket háttérként.
+- A Content tárhely útvonala változatlan: elsődlegesen C:\WebosContentFolder\Content; a ZIP-ben található külön WebosContentFolder mappát a C: meghajtó gyökerébe kell másolni.
+
+
+VÉGLEGES EXPORT- ÉS TÁLCAJAVÍTÁS (2026-11-19)
+- Word-export: a teljes oldalas képek beágyazott sorainak hibás 1 twipes sortávolsága megszüntetve; a képek most automatikus sormagasságot kapnak.
+- PDF/Word export: az eseményenkénti kártyák dinamikus magasságúak; a leírás sortöréssel nő, nincs „Folytatás” rekord és nincs eseményduplikálás.
+- Több oldalas leírásnál kizárólag a leíráscellát viszi át a következő oldalra; az esemény metaadatai csak egyszer jelennek meg.
+- Az exportoldal grafikája Canvas-vektorelemekből készül; a statikus mintaképek már nem háttérként kerülnek exportálásra.
+- Tálca: egységes viewporton belüli méretezés, középre igazítás és kis képernyőmagasságra vonatkozó korrekció.

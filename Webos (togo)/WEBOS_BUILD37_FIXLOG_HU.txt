@@ -1,0 +1,32 @@
+﻿WEBOS BUILD 37 – JAVÍTÁSI JEGYZÉK
+==================================
+
+1. TELJES KÉPERNYŐS ALKALMAZÁSOK
+- A fő WEBOS-alkalmazások teljes viewport méretet kapnak.
+- A WEBOS alkalmazástálca nyitott alkalmazás közben elrejtőzik.
+- Kicsinyítéskor a tálca ismét megjelenik; bezárás után az asztal teljes nézetben látható.
+
+2. EVENT STUDIO
+- A beviteli űrlap szélesebb és magasabb lett.
+- A dátum és idő közös Dátum + idő mezőcsoportba került; a mappa dátuma továbbra is a kijelölt naphoz kötött.
+- A feliratok: Dátum + idő, Hely, Esemény, Esemény leírása, Kontakt.
+- Kategória és csoport nem kerül az Event Studio rekordokba.
+- Az eseménylisták és részletek a dátumot és időt egy mezőben jelenítik meg.
+
+3. MTI IMPORT / SZELEKTÁLÁS
+- Az MTI konverter első oszlopa Dátum + idő lett.
+- Az eseménycím és leírás az Esemény oszlopban együtt jelenik meg; a Kategória önálló oszlop maradt.
+- Közélet elsőbbséget kap; az egyéb kategóriák név szerint következnek, az egy kategóriába tartozó rekordok dátum/idő szerint növekvő sorrendbe kerülnek.
+- A szelektálás megjelenített sorrendben történik, törléskor pedig a megfelelő eredeti JSON-rekordot jelöli ki.
+- A dátum- és időkinyerés kezeli a külön dátum/idő mezőket és a dátumot tartalmazó időbélyegeket.
+
+4. WORD EXPORT
+- A korábbi képalapú DOCX-generálás megszűnt.
+- A Word-dokumentum szerkeszthető Word-táblázatot tartalmaz, fekvő A4-es elrendezéssel.
+- Az oszlopfejlécek ismétlődnek az új oldalakon; a táblázat folyamatosan tördelődik, kézi oldaltörések és beágyazott oldalképek nélkül.
+- A dokumentum elején Eseménynapló cím, dátum, MTI esetén Forrás: mti.hu jelenik meg.
+- Fejléc nincs; a lábléc kizárólag dinamikus oldalszámot tartalmaz.
+
+5. KOMPATIBILITÁS
+- A csomag verziója Build 37-re frissült a moduljegyzékben, bootstrapben, helyi szerverben, előellenőrzésben és indítófájlokban.
+- A meglévő JSON-adatok változatlanok maradnak.

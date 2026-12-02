@@ -1,0 +1,53 @@
+﻿ARCHÍV MEGJEGYZÉS – KORÁBBI BUILD 36 ÁLLAPOT
+Ez a dokumentum egy korábbi javítási állapotot rögzít. A benne szereplő exportmezők és a képet tartalmazó Word-export leírása már nem a jelenlegi működés.
+A Build 37 aktuális és érvényes leírását a README_WEBOS_BUILD37_HU.txt és a WEBOS_BUILD37_FIXLOG_HU.txt tartalmazza.
+
+--------------------------------------------------------------------------
+
+WEBOS – EVENT STUDIO / MTI HOTFIX
+=================================
+
+JAVÍTÁSOK
+---------
+1. Eseményduplázódás
+- Megszűnt a dupla lista-renderelést kiváltó hívás: a mappakattintás korábban kétszer indította el ugyanannak az eseménylistának a megjelenítését.
+- Az aszinkron listafrissítések sorszámvédelmet kaptak, ezért egy régebben indult betöltés nem fűzheti hozzá még egyszer ugyanazokat a sorokat az új listához.
+- A beolvasás az azonos rekordazonosítókat és az azonos tartalmú eseményeket csak egyszer jeleníti meg.
+- A mentés védett a dupla beküldés és az azonos esemény ismételt rögzítése ellen. Sikeres mentés után nem nyit automatikusan új üres űrlapot.
+
+2. Időpontok és intervallumok
+- Elfogadott formák: 7:00, 7.00, 7.00-12.00, 7:00 - 12:00, 14:45  - 15:50.
+- Az érvényes időpontokat egységesen HH:MM, az intervallumokat HH:MM - HH:MM alakban jeleníti meg.
+- A szabad szöveg sem akadályozza a mentést; ha az első időpont felismerhető, a rendezés azt használja.
+- A rendezés az intervallum kezdő időpontja szerint történik. Az export Idő mezője csak az időt/intervallumot tartalmazza, a dátum a napló fejlécében jelenik meg.
+
+3. Ablakok
+- Az ablakon kívüli kattintás nem zárja be az Event Studio beviteli és részletablakait, a naptárat, illetve a kapcsolódó kereső-/előnézeti paneleket.
+- A bezárás az X gombbal történik. A tálca az alkalmazás meglévő kicsinyítés/visszaállítás funkcióját kezeli.
+
+4. MTI kijelölés
+- A Szelektálás nézetben elérhető a Shift + Fel/Le tartománykijelölés, a nyílbillentyűs navigáció és a Space kijelölés.
+- A tartomány szűkítésekor a kijelölés is helyesen frissül.
+
+5. Export – MTI és Event Studio
+- A mintához igazított, dobozos A4-es exportkialakítás készült Kossuth Rádió logóval, középre rendezett Eseménynapló címmel és dátummal.
+- Mindkét exportformátum (PDF és Word) külön mezőként jeleníti meg az Idő, Helyszín, Kapcsolattartó és Leírás adatokat.
+- MTI: a JSON-ból beolvasott Kategória mező jelenik meg. Az MTI-rekord címe a Leírás mezőbe kerül.
+- Event Studio: a manuálisan megadott Esemény jellege mező jelenik meg; az MTI Kategória mezője itt nem szerepel.
+- A Word-export valódi DOCX fájl, beágyazott logóképpel; a dobozok és sortörések Wordben szerkeszthetők.
+
+ADATVÉDELEM
+-----------
+A korábban eltárolt eseményfájlokat a javítás nem törli és nem írja át. A meglévő, tartalmilag azonos duplikátumok a listában és az exportban egyszer jelennek meg.
+
+ELLENŐRZÉS
+----------
+- Mind a 14 közös runtime modul külön-külön és összeállított közös futtatókódként is átment a JavaScript szintaktikai ellenőrzésen.
+- Kipróbált időformák: 7:00, 7.00, 7.00-12.00, 7:00 - 12:00, 14:45 - 15:50, 17.00.
+- Ellenőriztem a kezdő időpont szerinti sorrendet és az eltérő írásmódú időintervallumok duplikátum-azonosítását.
+- A mintafájlokból létrehozott DOCX-ek ZIP-szerkezete hibátlan, és LibreOffice-szal megnyithatók/PDF-be konvertálhatók.
+- A PDF-export több rekorddal is elkészült; ellenőriztem a lapváltást és a mintához igazított elrendezést.
+
+KORLÁT
+------
+A Windows 11-es célgépen a fájlrendszer-hozzáférést, az ablakkezelést és az MTI-billentyűzetes kijelölést nem lehetett közvetlenül a felhasználó gépén végigkattintani. A forráskód, a dátum-/időlogika, a deduplikáció, valamint a PDF/DOCX fájlgenerálás tesztelve lett.

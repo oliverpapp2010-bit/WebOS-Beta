@@ -1,0 +1,17 @@
+<div id="event-studio-window" role="application" aria-label="Event Studio">
+  <div class="event-titlebar"><span class="event-title-mark">◷</span><span class="event-title-name">Event Studio <small>EVENT MANAGEMENT SYSTEM</small></span><button id="event-minimize" type="button" aria-label="Kis méret">_</button><button id="event-close" type="button" aria-label="Bezárás">×</button></div>
+  <div class="event-toolbar">
+    <button class="event-action primary" id="event-create-folder" type="button">＋ Mappa létrehozása</button>
+    <button class="event-action danger-soft" id="event-delete-folder" type="button" disabled>Mappák törlése</button>
+    <button class="event-action danger-soft" id="event-delete-event" type="button" disabled>Események törlése</button>
+    <button class="event-action" id="event-delete-cancel" type="button" hidden>Mégse</button>
+    <button class="event-action primary" id="event-log-new" type="button" disabled>＋ Új esemény</button>
+    <span class="event-toolbar-note">EVENT STUDIO</span>
+  </div>
+  <div class="event-workspace">
+    <aside class="event-sidebar"><div class="event-list-heading"><strong>MAPPÁK</strong><span id="event-folder-count">0</span></div><div class="event-folder-list" id="event-folder-list"></div></aside>
+    <section class="event-main"><div class="event-list-heading"><strong id="event-selected-folder">Válassz mappát</strong><span id="event-view-count">0 esemény</span></div><div class="event-list" id="event-view-list"></div></section>
+  </div>
+  <div id="event-disconnected" hidden><div class="event-connect-card"><div class="event-home-icon">▣</div><strong>Event Studio</strong><button class="event-action primary" id="event-connect" type="button">Csatlakozás</button></div></div>
+  <input id="event-folder-date" type="hidden"><div class="event-status" id="event-status">Content\Contact\Event Studio</div>
+</div>

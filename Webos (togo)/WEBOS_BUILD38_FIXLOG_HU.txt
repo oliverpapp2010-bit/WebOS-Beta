@@ -1,0 +1,15 @@
+WEBOS BUILD 38 – JAVÍTÁSI NAPLÓ
+
+1. A PDF-export mostantól ugyanazt az Eseménynapló címet, dátum-/forrássort, táblázatos felépítést, sötét táblázatfejlécet, váltakozó sorszínezést, cellaszegélyeket és oldalszámozást használja, mint a Word-export.
+2. PDF és Word esetén egyaránt választható az Álló vagy Fekvő A4-es tájolás. A kiválasztás mind az Event Studio, mind az MTI exportjára érvényes, és a rendszer megjegyzi.
+3. A Word-export oldalmérete, táblázatszélességei és oszloparányai a kiválasztott tájoláshoz igazodnak.
+4. Az Event Studio dátum- és időmezője külön rácsoszlopokba került, így nem fedik egymást.
+5. A Build 38 preflight, indító és helyi szerver verzióellenőrzései frissítve lettek.
+
+A meglévő adatszerkezet és Content mappa tartalma változatlan maradt.
+
+6. Az Event Studio eseménysorának dátum/idő oszlopa és címoszlopa külön méretezést kapott. Megszűnt az oszlopszélességnél nagyobb dátummező miatti átfedés.
+7. Az Event Studio eszköztára és az MTI export eszköztára rugalmas sortörést kapott; a gombok nem lógnak ki a nézetből.
+8. Az Export Management tájolásválasztója, PDF- és Word-gombja egy reszponzív rácsba került. Keskeny kijelzőn két sorba rendeződik, a vezérlők továbbra is teljesen láthatók.
+9. Az Event Studio dátum/idő szerkesztősávja, a célmappa felirata és a hosszú eseménycímek kis képernyőn külön sorba törnek.
+10. A módosítások külön, a korábbi stílusokat felülíró elrendezési rétegben készültek; az exportálási és adatrögzítési logika változatlan maradt.

@@ -1,0 +1,214 @@
+.desktop {
+  background-color: #9c1007 !important;
+  background-image:
+    linear-gradient(135deg, rgba(150, 7, 0, .9), rgba(221, 35, 7, .88) 48%, rgba(99, 5, 0, .94)),
+    repeating-linear-gradient(135deg, rgba(255, 211, 0, .2) 0 22px, rgba(0, 0, 0, .32) 22px 44px) !important;
+}
+
+.desktop .wallpaper-video {
+  display: none !important;
+}
+
+.desktop::before,
+.desktop.has-wallpaper-video::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  display: block !important;
+  opacity: .8 !important;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 34px, rgba(0, 0, 0, .34) 34px 48px, rgba(255, 207, 0, .43) 48px 62px, transparent 62px 96px),
+    linear-gradient(90deg, rgba(0, 0, 0, .32), transparent 16%, transparent 84%, rgba(0, 0, 0, .32)) !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+
+.desktop::after,
+.desktop.has-wallpaper-video::after {
+  content: "WEBOS BÉTA VERZIÓ" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 28px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #ffdf19 !important;
+  background: linear-gradient(180deg, transparent 36%, rgba(0, 0, 0, .67) 43%, rgba(108, 5, 0, .76) 57%, rgba(0, 0, 0, .67) 64%, transparent 71%) !important;
+  font: 950 clamp(26px, 7vw, 82px)/1.2 var(--font-ui) !important;
+  letter-spacing: .06em !important;
+  text-align: center !important;
+  text-shadow: 0 3px 0 #8e1006, 0 6px 0 #5c0900, 0 0 22px rgba(255, 224, 18, .62) !important;
+  white-space: normal !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  animation: none !important;
+  pointer-events: none !important;
+}
+
+#beta-version-strip {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  height: 23px;
+  border-top: 2px solid #a51708;
+  color: #a20d05;
+  background: #ffd21c;
+  box-shadow: 0 -2px 12px rgba(46, 0, 0, .38);
+  font: 950 12px/1 var(--font-ui);
+  letter-spacing: .2em;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .6);
+}
+
+.taskbar {
+  bottom: 30px !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  max-height: 54px !important;
+  z-index: 100000 !important;
+}
+
+.taskbar .dock-shell {
+  min-height: 46px !important;
+  height: 46px !important;
+  max-height: 46px !important;
+  gap: 8px !important;
+  padding: 4px 10px !important;
+  border-radius: 15px !important;
+}
+
+.taskbar .dock-apps,
+.taskbar .tray {
+  min-height: 38px !important;
+  height: 38px !important;
+  gap: 6px !important;
+}
+
+.taskbar .dock-icon,
+.taskbar .dock-apps > .dock-icon,
+.taskbar .dock-running > .task-button,
+.taskbar .tray > .dock-icon {
+  min-height: 36px !important;
+  height: 36px !important;
+  max-height: 36px !important;
+  padding: 3px 6px !important;
+  border-radius: 9px !important;
+}
+
+.taskbar .dock-icon > .dock-symbol {
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  max-width: 23px !important;
+  flex-basis: 23px !important;
+  font-size: 8px !important;
+}
+
+.taskbar .dock-icon > .dock-label {
+  font-size: 9px !important;
+}
+
+.taskbar .tray .clock {
+  min-width: 68px !important;
+  width: 68px !important;
+  height: 36px !important;
+  padding: 3px 5px !important;
+}
+
+.taskbar .tray .clock-time {
+  font-size: 11px !important;
+}
+
+@media (max-width: 760px) {
+  .taskbar {
+    bottom: 29px !important;
+    width: calc(100vw - 12px) !important;
+    max-width: calc(100vw - 12px) !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+  }
+
+  .taskbar .dock-shell {
+    min-height: 43px !important;
+    height: 43px !important;
+    max-height: 43px !important;
+    gap: 3px !important;
+    padding: 3px 5px !important;
+  }
+
+  .taskbar .dock-apps,
+  .taskbar .tray {
+    min-height: 37px !important;
+    height: 37px !important;
+    gap: 3px !important;
+  }
+
+  .taskbar .dock-icon,
+  .taskbar .dock-apps > .dock-icon,
+  .taskbar .dock-running > .task-button,
+  .taskbar .tray > .dock-icon {
+    min-height: 35px !important;
+    height: 35px !important;
+    max-height: 35px !important;
+    min-width: 54px !important;
+    padding: 2px 4px !important;
+    gap: 3px !important;
+  }
+
+  .taskbar .dock-symbol {
+    width: 20px !important;
+    height: 19px !important;
+    min-width: 20px !important;
+    flex-basis: 19px !important;
+  }
+
+  .taskbar .dock-label {
+    font-size: 7px !important;
+  }
+
+  .taskbar .tray > .dock-icon {
+    min-width: 39px !important;
+  }
+
+  .taskbar .tray .clock {
+    min-width: 45px !important;
+    width: 45px !important;
+    height: 35px !important;
+    padding: 2px !important;
+  }
+
+  .taskbar .tray .clock-time {
+    font-size: 9px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .taskbar .dock-shell {
+    gap: 2px !important;
+    padding-right: 3px !important;
+    padding-left: 3px !important;
+  }
+
+  .taskbar .dock-icon,
+  .taskbar .dock-apps > .dock-icon {
+    min-width: 43px !important;
+    padding-right: 2px !important;
+    padding-left: 2px !important;
+  }
+
+  .taskbar .tray > .dock-icon {
+    min-width: 31px !important;
+  }
+
+  .taskbar .tray .clock {
+    min-width: 40px !important;
+    width: 40px !important;
+  }
+}
